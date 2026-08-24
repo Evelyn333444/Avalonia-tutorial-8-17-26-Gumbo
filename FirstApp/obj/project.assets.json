@@ -1616,7 +1616,7 @@
     ]
   },
   "packageFolders": {
-    "/Users/evelyn/.nuget/packages/": {}
+    "/var/folders/_p/g2j6q2t15v3b2_l850yxjr9c0000gn/T/cursor-sandbox-cache/251ab4bcafb564553046ef4c104f8469/nuget": {}
   },
   "project": {
     "version": "1.0.0",
@@ -1624,7 +1624,7 @@
       "projectUniqueName": "/Users/evelyn/Desktop/avalonia projects/tutorial Aug 17 2026/FirstApp/FirstApp.csproj",
       "projectName": "FirstApp",
       "projectPath": "/Users/evelyn/Desktop/avalonia projects/tutorial Aug 17 2026/FirstApp/FirstApp.csproj",
-      "packagesPath": "/Users/evelyn/.nuget/packages/",
+      "packagesPath": "/var/folders/_p/g2j6q2t15v3b2_l850yxjr9c0000gn/T/cursor-sandbox-cache/251ab4bcafb564553046ef4c104f8469/nuget",
       "outputPath": "/Users/evelyn/Desktop/avalonia projects/tutorial Aug 17 2026/FirstApp/obj/",
       "projectStyle": "PackageReference",
       "configFilePaths": [

@@ -5,7 +5,10 @@
         mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
         x:Class="FirstApp.MainWindow"
         Title="FirstApp">
-    
+
+    <!-- Window can only have ONE child, so everything goes inside this StackPanel -->
+    <StackPanel Orientation="Vertical">
+
         <Grid VerticalAlignment="Top" HorizontalAlignment="Center">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="100"></ColumnDefinition>
@@ -47,4 +50,79 @@
         </Grid>    
         <!-- lines 9 through 47 are how to implement a button and textblock -->
          <!-- the code below will contain more tutorials for different things.-->
+
+
+         <!--The lines below will show how stackpanels and grids work, and how they differ.-->
+         <StackPanel Orientation="Vertical">
+            <Button Content="11" />
+            <Button Content="22" />
+            <Button Content="33" />
+         </StackPanel>
+
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="100"></ColumnDefinition>
+                <ColumnDefinition Width="*"></ColumnDefinition>
+                <ColumnDefinition Width="2*"></ColumnDefinition>
+            </Grid.ColumnDefinitions>
+            <Button Grid.Column="0" Content="11" />
+            <Button Grid.Column="1" Content="22" />
+            <Button Grid.Column="2" Content="33" />
+            <!--Grid.Column="0" means that I am placing that button in the first column, which I made on line 64-->
+
+            <Grid.RowDefinitions>
+                <RowDefinition Height="100" />
+                <RowDefinition Height="100" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <Button Grid.Row="0" Content="11" />
+            <Button Grid.Row="1" Content="22" />
+            <Button Grid.Row="2" Content="33" />
+            <!--Grid.Row="0" means that I am placing that button in the first row, which I made on line 74-->
+
+            <!--Lines 84-88 show how to use a StackPanel within a Grid.Row. In this case, I am adding 3 buttons within one button already made on line 79-->
+            <!--I can do the same thing with columns, as well, only I would have to change Grid.Row to Grid.Column, given that Grid.Column has been made.-->
+            <StackPanel Grid.Row="1" Orientation="Horizontal">
+                <Button Content="4" />
+                <Button Content="5" />
+                <Button Content="6" />
+            </StackPanel>
+
+
+            <!--I can also define background colors and padding/margin for controls-->
+            <!--Line 96 is showing how to use two numbers for padding. The first number is for left and right padding, and the second is for top and bottom padding -->
+            <!--Line 98 is showing how to use four numbers for margin. The numbers represent left, top, right, and bottom margins respectively -->
+            <Border Padding="15" Background="Red"></Border>
+             <Border Padding="5 20" Background="Blue"></Border>  
+            <Grid Margin="10" Background="Green"></Grid>  
+            <Grid Margin="10 30 20 40" Background="Yellow"></Grid>  
+                
+            
+            <!--I can also put margins between controls. For example, for the row buttons defined in lines 78-80, I can put margins between the buttons to make them appear to not touch each other.-->   
+            <!--In line 104, 5 represents the left and right margins, and 0 represents the top and bottom margins. --> 
+            <!--Lines 105 and 106 determine if the buttons are enabled, meaning that a user can or can't input data into them.-->
+            <Button Grid.Row="0" Content="11" Margin="5 0 "/>
+            <Button Grid.Row="1" Content="22" IsEnabled="True"/>
+            <Button Grid.Row="2" Grid.Column="2" x:Name="btn_CoolDown" Content="33" IsEnabled="False"/>
+
+
+            <!--Below is showing how text boxes work as non-interactive controls-->
+            <!--Line 112 shows the isReadOnly property, which makes the text box read-only and prevents unintentional typing in text boxes-->
+            <TextBox x:Name="tb_memory" Grid.Row="0" Text="This is a text box" VerticalAlignment="Center" Margin="5 0 " TextChanged="TextBox_TextChanged" />
+            <TextBox Grid.Row="1" Text="This is text box 2" Margin="5 0 " IsReadOnly="True" Background="#dddddd" TextChanged="TextBox_TextChanged" />
+
+            <!--Below shows how checkboxes work.-->
+            <!--Checkboxes need the IsChecked property to determine their state, much like the isReadOnly property for text boxes-->
+            <CheckBox Grid.Row="1" Grid.Column="2" Content="Limit use" VerticalAlignment="Center" Margin="5 0 " IsCheckedChanged="LimitUse_IsCheckedChanged"/>
+            <CheckBox Grid.Row="1" Grid.Column="2" Content="Gray" VerticalAlignment="Center" Margin="5 0 " IsCheckedChanged="Gray_IsCheckedChanged"/>
+
+            <!--Combo boxes are like drop-down menus. Below is a simple example of them-->
+            <ComboBox Grid.Row="2" Grid.Column="1" x:Name="combo" SelectedIndex="0">
+                <ComboBoxItem Content="Option 1"/>
+                <ComboBoxItem Content="Option 2"/>
+                <ComboBoxItem Content="Option 3"/>
+            </ComboBox>
+        </Grid>
+
+    </StackPanel>
 </Window>
